@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     marketpilot_host: str = "127.0.0.1"
     marketpilot_port: int = 8000
     marketpilot_cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    marketpilot_cors_origin_regex: str = r"^https://.*\.netlify\.app$"
 
     marketpilot_jwt_secret: str = "dev-only-marketpilot-change-in-production-secret-key-2026"
     marketpilot_jwt_expire_minutes: int = 1440
@@ -49,7 +50,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> list[str]:
-        return [o.strip() for o in self.marketpilot_cors_origins.split(",") if o.strip()]
+        return [o.strip().rstrip("/") for o in self.marketpilot_cors_origins.split(",") if o.strip() and o.strip() != "*"]
 
     @property
     def gemini_configured(self) -> bool:

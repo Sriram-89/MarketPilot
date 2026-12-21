@@ -1,9 +1,47 @@
+# Dependencies
 node_modules/
 frontend/node_modules/
-__pycache__/
-*.pyc
-.env
+
+# Python virtual environments & caches
 .venv/
 venv/
+backend/.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Build outputs & TypeScript cache
 dist/
+frontend/dist/
 build/
+*.tsbuildinfo
+
+# Local SQLite database & WAL files
+*.db
+*.db-wal
+*.db-shm
+backend/marketpilot.db
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+
+*.tsbuildinfo
+
+# Local SQLite database & WAL files
+*.db
+*.db-wal
+*.db-shm
+backend/marketpilot.db
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
